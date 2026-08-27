@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, My Love</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap');
+    :root { --ink:#54152c; --pink:#f25f8b; --hot-pink:#d92959; --cream:#fff8f2; --shadow:0 28px 60px rgba(111,28,75,.2); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { min-width:280px; margin:0; color:var(--ink); background:#f77fa3; font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+    html.locked, body.locked { height:100%; overflow:hidden; }
+    body::before { content:''; position:fixed; inset:0; z-index:-2; background:radial-gradient(circle at 12% 8%,#ffd4dc 0 8%,transparent 30%),radial-gradient(circle at 90% 16%,#ff7899 0 7%,transparent 27%),linear-gradient(135deg,#ff9bb3 0%,#f04e78 48%,#b91645 100%); }
+    body::after { content:''; position:fixed; inset:0; z-index:-1; opacity:.2; background-image:radial-gradient(#fff 1px,transparent 1px); background-size:26px 26px; pointer-events:none; }
+    .topbar,.container { width:min(1080px,calc(100% - 40px)); margin:auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+    .logo,.status { overflow-wrap:anywhere; } .logo { color:var(--cream); max-width:48%; } .status { max-width:48%; margin-left:auto; color:#702449; text-align:right; }
+    .hero { min-height:92vh; display:grid; place-items:center; padding:45px 20px 100px; perspective:1200px; }
+    html.locked .hero { min-height:calc(100svh - 64px); padding:24px 20px 36px; }
+    .hero-content { width:min(820px,100%); text-align:center; transform-style:preserve-3d; transition:transform .15s ease-out; }
+    .top-sticker { display:block; width:clamp(90px,18vw,150px); height:auto; margin:0 auto 16px; border-radius:12px; object-fit:contain; transition:width .6s ease; } html.locked .top-sticker { width:88px; } body:not(.locked) .top-sticker { width:140px; }
+    html.locked h1 { margin:12px auto; font-size:clamp(3rem,8vw,6rem); } html.locked .hero-pfp { width:68px; height:68px; margin:10px auto; } html.locked .subtitle { margin:14px auto 20px; }
+    .eyebrow { color:#702449; font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:.75rem; }
+    h1,h2,h3 { font-family:'Playfair Display',serif; margin:0; line-height:1.05; } h1 { margin:20px auto; color:var(--cream); font-size:clamp(3.5rem,10vw,8.5rem); letter-spacing:-.055em; text-shadow:0 12px 22px rgba(125,35,79,.17); } .hero-pfp { display:block; width:82px; height:82px; margin:18px auto; border:4px solid var(--cream); border-radius:50%; object-fit:cover; box-shadow:0 10px 20px rgba(63,23,52,.22); } h1 span { display:block; color:var(--ink); }
+    .subtitle { max-width:480px; margin:25px auto 34px; color:#702449; font-size:1.05rem; line-height:1.7; }
+    .availability { margin:0 auto 16px; color:#702449; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .button { min-height:52px; border:0; border-radius:999px; padding:16px 22px 16px 26px; background:var(--ink); color:var(--cream); font:700 .9rem 'DM Sans',sans-serif; cursor:pointer; box-shadow:0 12px 24px rgba(63,23,52,.2); transition:transform .25s,box-shadow .25s,background .25s; }
+    .button:hover { transform:translateY(-4px) rotate(-1deg); background:var(--hot-pink); box-shadow:0 18px 30px rgba(63,23,52,.25); } .button:disabled { cursor:wait; opacity:.78; } .button .icon { margin-left:12px; font-size:1.2rem; }
+    section { padding:90px 0; } .section-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:34px; } h2 { font-size:clamp(2.3rem,5vw,4.4rem); letter-spacing:-.04em; } .section-note { max-width:250px; margin:0; color:#702449; line-height:1.6; } .memories-sticker { width:110px; height:110px; object-fit:contain; border-radius:12px; }
+    .letter-wrap { display:grid; place-items:center; } .letter { width:min(680px,100%); padding:clamp(28px,6vw,62px); border:1px solid rgba(255,255,255,.7); border-radius:5px; background:rgba(255,248,242,.82); box-shadow:var(--shadow); font-family:'Playfair Display',serif; font-size:1.1rem; line-height:1.8; transform:rotate(-1.5deg); } .signature { color:var(--hot-pink); font-weight:700; } .hidden { display:none; }
+    .gallery-shell { width:100%; } .gallery,.reason-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; } .gallery { overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; } .gallery::-webkit-scrollbar { display:none; } .gallery .photo-card { min-width:calc((100% - 40px) / 3); scroll-snap-align:start; } .gallery-controls { display:flex; justify-content:center; gap:14px; margin-top:20px; } .gallery-back,.gallery-next { display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.7); border-radius:50%; background:var(--ink); color:var(--cream); font-size:1.5rem; cursor:pointer; box-shadow:0 10px 20px rgba(63,23,52,.2); transition:transform .2s,background .2s; } .gallery-back:hover,.gallery-next:hover { background:var(--hot-pink); transform:scale(1.08); } .photo-card,.reason-card { border:1px solid rgba(255,255,255,.42); border-radius:8px; background:rgba(255,255,255,.22); box-shadow:0 16px 30px rgba(111,28,75,.12); transition:transform .2s ease,background .2s ease; transform-style:preserve-3d; } .photo-card:hover,.reason-card:hover { background:rgba(255,255,255,.38); }
+    .photo-art { width:100%; aspect-ratio:1/1.08; display:grid; place-items:center; overflow:hidden; border-radius:7px 7px 0 0; background:#f8b1c5; } .photo-art img { width:100%; height:100%; display:block; object-fit:cover; object-position:center; } .photo-card:nth-child(1) .photo-art img,.photo-card:nth-child(6) .photo-art img { object-position:center center; } .photo-card:nth-child(11) .photo-art img { object-position:center 85%; } .photo-card:nth-child(6) .photo-art,.photo-card:nth-child(11) .photo-art { aspect-ratio:1/1.16; } .photo-card p { margin:0; padding:18px; font-weight:700; }
+    .reason-card { padding:28px; min-height:220px; } .reason-icon { display:block; margin-bottom:28px; font-size:2rem; } .reason-card h3 { font-size:1.55rem; } .reason-card p { color:#702449; line-height:1.6; } .smile-sticker { display:block; width:78px; height:78px; margin:16px auto 0; object-fit:contain; }
+    .memories { opacity:0; } body:not(.locked) .memories { animation:galleryReveal .8s ease-out .2s forwards; } @keyframes galleryReveal { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } } .letter-sticker,.final-sticker { display:block; aspect-ratio:1/1; border-radius:12px; object-fit:contain; box-shadow:0 10px 20px rgba(63,23,52,.16); } .letter-sticker { width:min(110px,30vw); margin:18px auto 0; } .final-sticker { width:min(220px,70vw); margin:24px auto 0; box-shadow:0 14px 28px rgba(63,23,52,.2); } .final-sticker[hidden] { display:none; } .final { text-align:center; padding-bottom:130px; } .final p { color:#702449; margin:20px 0 28px; } .final-message { min-height:2em; margin-top:30px; color:var(--cream); font:700 clamp(1.25rem,3vw,2rem) 'Playfair Display',serif; } footer { padding:24px; text-align:center; color:#702449; font-size:.78rem; letter-spacing:.08em; }
+    #confetti { position:fixed; inset:0; z-index:10; pointer-events:none; overflow:hidden; } .confetti-piece { position:absolute; top:-20px; width:10px; height:16px; animation:fall 2.8s linear forwards; } @keyframes fall { to { transform:translate3d(var(--drift),110vh,0) rotate(720deg); } }
+    @media (max-width:768px) { .topbar { width:calc(100% - 28px); padding-top:max(16px,env(safe-area-inset-top)); align-items:flex-start; gap:10px; font-size:.62rem; letter-spacing:.1em; line-height:1.35; } .logo { max-width:46%; } .status { max-width:54%; text-align:right; } .hero { min-height:82vh; } html.locked .hero { min-height:calc(100vh - 52px); min-height:calc(100svh - 52px); padding:18px 20px max(28px,env(safe-area-inset-bottom)); } .section-heading { display:block; } .section-note { margin-top:15px; } .memories-sticker { display:block; margin:18px auto; } .gallery { display:grid; grid-auto-flow:column; grid-auto-columns:calc(100% - 18px); grid-template-columns:none; width:100%; overflow-x:auto; overscroll-behavior-x:contain; } .reason-grid { grid-template-columns:1fr; width:100%; } .photo-card { width:100%; min-width:0; scroll-snap-align:start; } .reason-card { width:100%; min-width:0; } .photo-art { aspect-ratio:auto; height:clamp(360px,137.5vw,494px); } .photo-card:nth-child(11) .photo-art { height:clamp(400px,145vw,530px); } section { padding:65px 0; } }
+    @media (max-width:380px) { .topbar { font-size:.56rem; letter-spacing:.07em; } .hero { padding-left:14px; padding-right:14px; } h1 { font-size:clamp(2.9rem,15vw,3.5rem); } .subtitle { font-size:.94rem; margin-top:20px; } .button { width:100%; padding-left:16px; padding-right:16px; } }
+    @media (hover:none) { .button:hover { transform:none; background:var(--ink); box-shadow:0 12px 24px rgba(63,23,52,.2); } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body class="locked">
+  <header class="topbar">
+    <span class="logo">For my favorite person</span>
+    <span class="status">A day worth celebrating</span>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content" id="heroContent">
+        <img class="top-sticker" src="https://media.giphy.com/media/dVcTTeyKOfU5BLs2Br/giphy.gif" alt="Small birthday celebration sticker">
+        <p class="eyebrow">A little surprise for you</p>
+        <img class="hero-pfp" src="image12.jpg" alt="A profile photo of my love">
+        <h1>Happy Birthday,<span>My Love</span></h1>
+        <p class="subtitle">Today is all about celebrating the beautiful person you are, and every little thing that makes you unforgettable.</p>
+        <p class="availability" id="availabilityMessage" aria-live="polite">Opening on August 30...</p>
+        <button class="button" id="surpriseButton" disabled>Opening on August 30</button>
+      </div>
+    </section>
+    <section id="surprise" class="hidden">
+      <div class="container letter-wrap">
+        <div class="letter">
+          <p><Strong style="color: #d92959;">My babyyy,</Strong></p>
+          <p><Strong style="color: #ff4e4e;">Happy birthday</Strong> to the most wonderful person in my life. I remember when we first met at <Strong style="color: #604eff;">UNOR</Strong> as a friend, but now we are <Strong style="color: #fe0000;">dating</Strong> na. I will always remember your <Strong style="color: #ff6b6b;">sweetness</Strong> sa life ko. I hope today reminds you just how loved and special you are.</p>
+          <p>And I will always remember our first go at <Strong style="color: #604eff;">Ayala</Strong>, when <Strong style="color: #ff6b6b;">friends pa lang</Strong> kita that time. But look at us now: <Strong style="color: #ff4e4e;">loving</Strong>, <Strong style="color: #ff6b6b;">caring</Strong>, and always <Strong style="color: #d92959;">jealous sa isa't isa</Strong> kay basi makakita ka sang <Strong style="color: #604eff;">new person</Strong>. But don't worry about it, my baby, <Strong style="color: #ff4e4e;">ikaw lang ang love ko always</Strong>. MWHEHEHE</p>
+          <p><Strong style="color: #ff4e4e;">Thank you for all the memories, laughs, little moments, and everything that makes being with you so special.</Strong></p>
+          <p>Also, babyyy, I really appreciate your kindness sa akon sang una, and I hope nga mag-forever kita.</p>
+          <p>I may not always know the <Strong style="color: #f25f8b;">perfect words</Strong> to say, but I hope you always know <Strong style="color: #d92959;">how much you mean to me</Strong>.</p>
+          <p class="signature" style="color: #ff4e4e;">I love you always. &#10084;</p>
+          <img class="letter-sticker" src="https://media.giphy.com/media/S9ceVioSdQGGRmcVkm/giphy.gif" alt="Small dancing birthday sticker">
+        </div>
+      </div>
+    </section>
+    <section class="memories">
+      <div class="container">
+        <div class="section-heading"><h2>Our little<br>memories</h2><img class="memories-sticker" src="https://media.giphy.com/media/VgNk3XyaEibn5ggYQs/giphy.gif" alt="Small couple sticker"><p class="section-note">A collection of little reminders of why every day with you feels special.</p></div>
+        <div class="gallery-shell">
+          <div class="gallery">
+          <article class="photo-card"><div class="photo-art"><img src="image1.jpg" alt="A favorite memory of us"></div><p>ME AND YOU</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image2.jpg" alt="A beautiful memory of us"></div><p>MY CUTIE BABYYY</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image3.jpg" alt="A happy memory of us"></div><p>US WITH OUR BABY</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image4.jpg" alt="A day we shared together"></div><p>SILLY US</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image5.jpg" alt="One of our little adventures"></div><p>MOMOL CUTIEEE</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image6.jpg" alt="A memory of us together"></div><p>BIG BEAR</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image7.jpg" alt="Another favorite memory of us"></div><p>OUR FAVORITE MOMENT</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image8.jpg" alt="Another beautiful memory of us"></div><p>MY FAVORITE PERSON</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image9.jpg" alt="Another happy memory of us"></div><p>JUST US</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image10.jpg" alt="Another day we shared together"></div><p>MORE MEMORIES</p></article>
+          <article class="photo-card"><div class="photo-art"><img src="image11.jpg" alt="Another memory of us together"></div><p>ALWAYS YOU</p></article>
+          </div>
+          <div class="gallery-controls">
+            <button class="gallery-back" type="button" aria-label="Show previous memory" title="Previous memory">&#8592;</button>
+            <button class="gallery-next" type="button" aria-label="Show next memory" title="Next memory">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="reasons">
+      <div class="container">
+        <div class="section-heading"><h2>Reasons I<br>love you</h2><p class="section-note">The list could go on forever, but these are a few of my favorites.</p></div>
+        <div class="reason-grid">
+          <article class="reason-card"><span class="reason-icon">&#10084;</span><h3>Your smile</h3><p>It somehow makes even my worst days better.</p><img class="smile-sticker" src="https://media.giphy.com/media/20BgaKm1pDakU39byD/giphy.gif" alt="Small smiling birthday sticker"></article>
+          <article class="reason-card"><span class="reason-icon">&#127800;</span><h3>Your heart</h3><p>You have such a beautiful and caring heart.</p><img class="smile-sticker" src="https://media.giphy.com/media/QXvUuIO0ALjr7VWlZh/giphy.gif" alt="Small cute cat sticker"></article>
+          <article class="reason-card"><span class="reason-icon">&#10024;</span><h3>You being you</h3><p>I love you for exactly who you are.</p><img class="smile-sticker" src="https://media.giphy.com/media/Xv0aLD5YZyLvI2l4ts/giphy.gif" alt="Small tsundere birthday sticker"></article>
+        </div>
+      </div>
+    </section>
+    <section class="final">
+      <div class="container">
+        <h2>One last thing...</h2>
+        <p>There's something I want you to know.</p>
+        <button class="button" id="finalButton">Click me <span class="icon">&#10084;</span></button>
+        <div id="finalMessage" class="final-message" aria-live="polite"></div>
+        <img id="finalSticker" class="final-sticker" src="https://media.giphy.com/media/otxwaMQBfNh4ZNnvSm/giphy.gif" alt="Dancing birthday sticker" hidden>
+      </div>
+    </section>
+  </main>
+  <div id="confetti"></div>
+  <footer>Made with love, just for you.</footer>
+  <script>
+    const hero=document.getElementById('hero'),heroContent=document.getElementById('heroContent'),surprise=document.getElementById('surprise'),surpriseButton=document.getElementById('surpriseButton'),availabilityMessage=document.getElementById('availabilityMessage'),finalButton=document.getElementById('finalButton'),finalMessage=document.getElementById('finalMessage'),finalSticker=document.getElementById('finalSticker'),confetti=document.getElementById('confetti'),gallery=document.querySelector('.gallery'),galleryBack=document.querySelector('.gallery-back'),galleryNext=document.querySelector('.gallery-next'); let memoriesCelebrated=false; const releaseAt=new Date('2026-08-30T00:00:00');
+    const updateAvailability=()=>{const remaining=releaseAt-Date.now(); if(remaining<=0){availabilityMessage.textContent='The surprise is ready';surpriseButton.disabled=false;surpriseButton.textContent='Open your surprise '+String.fromCodePoint(127873);return true;} const days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),minutes=Math.floor(remaining%3600000/60000),seconds=Math.floor(remaining%60000/1000); availabilityMessage.textContent=`Opening in ${days}d ${hours}h ${minutes}m ${seconds}s`; return false;}; updateAvailability(); const availabilityTimer=setInterval(()=>{if(updateAvailability())clearInterval(availabilityTimer);},1000);
+    const resetTilt=element=>{element.style.transform='';}; const launchConfetti=count=>{for(let index=0;index<count;index+=1){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.left=`${Math.random()*100}%`;piece.style.background=['#fff8f2','#3f1734','#ffd166','#b590d7'][index%4];piece.style.setProperty('--drift',`${(Math.random()-.5)*260}px`);piece.style.animationDelay=`${Math.random()*.45}s`;confetti.appendChild(piece);piece.addEventListener('animationend',()=>piece.remove());}}; const tiltHero=event=>{const bounds=hero.getBoundingClientRect(),x=(event.clientX-bounds.left)/bounds.width-.5,y=(event.clientY-bounds.top)/bounds.height-.5;heroContent.style.transform=`rotateY(${x*8}deg) rotateX(${y*-8}deg)`;}; hero.addEventListener('pointermove',tiltHero); hero.addEventListener('pointerdown',tiltHero); hero.addEventListener('pointerleave',()=>resetTilt(heroContent)); hero.addEventListener('pointerup',()=>resetTilt(heroContent)); hero.addEventListener('pointercancel',()=>resetTilt(heroContent));
+    document.querySelectorAll('.photo-card,.reason-card').forEach(card=>{const tiltCard=event=>{const bounds=card.getBoundingClientRect(),x=(event.clientX-bounds.left)/bounds.width-.5,y=(event.clientY-bounds.top)/bounds.height-.5;card.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${y*-9}deg) translateY(-5px)`;}; card.addEventListener('pointermove',tiltCard); card.addEventListener('pointerdown',tiltCard); card.addEventListener('pointerleave',()=>resetTilt(card)); card.addEventListener('pointerup',()=>resetTilt(card)); card.addEventListener('pointercancel',()=>resetTilt(card));});
+    const moveGallery=direction=>{const card=gallery.querySelector('.photo-card'),gap=parseFloat(getComputedStyle(gallery).gap)||0;gallery.scrollBy({left:direction*(card.offsetWidth+gap),behavior:'smooth'});}; galleryBack.addEventListener('click',()=>moveGallery(-1)); galleryNext.addEventListener('click',()=>moveGallery(1)); gallery.addEventListener('scroll',()=>{if(!memoriesCelebrated && gallery.scrollLeft+gallery.clientWidth>=gallery.scrollWidth-4){memoriesCelebrated=true;launchConfetti(160);}});
+    surpriseButton.addEventListener('click',()=>{surpriseButton.disabled=true;surpriseButton.textContent='Opening...';launchConfetti(120);setTimeout(()=>{document.documentElement.classList.remove('locked');document.body.classList.remove('locked');surprise.classList.remove('hidden');surprise.scrollIntoView({behavior:'smooth',block:'center'});surpriseButton.textContent='Surprise opened';},1500);});
+    finalButton.addEventListener('click',()=>{finalMessage.textContent='You are my favorite part of every day. Happy birthday. ♥';finalSticker.hidden=false;launchConfetti(48);});
+  </script>
+</body>
+</html>
